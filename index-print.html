@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CRIE — Centro RodOil de Inovação em Energia · Versão para impressão</title>
+<meta name="description" content="ICT credenciada que transforma pesquisa aplicada em soluções reais para o mercado e a indústria. Inovação que move, sustentabilidade que fica." />
+
+<!-- Fontes -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="styles.css?v=44">
+
+<!-- ============================================================
+     Print-optimized overrides
+     This page is a static, JS-free variant of index.html intended
+     for printing / PDF export. It reuses the project's styles.css
+     and assets, but neutralizes the screen-only behaviors that
+     depend on script.js (reveal-on-scroll, timeline/TRL fills,
+     hero video slider, sticky nav, tweaks panel).
+     ============================================================ -->
+<style>
+  html { scroll-behavior: auto; }
+
+  /* Reveal / staggered content is hidden until JS marks it visible.
+     With no JS on this page, force everything visible. */
+  .reveal,
+  .reveal-stagger,
+  .reveal-stagger > *,
+  .section-header,
+  .hero-content,
+  .manifesto-lead,
+  .gap-card,
+  .why-card,
+  .mvv-card,
+  .lab-item,
+  .funder-row,
+  .product-row,
+  .trl-phase-item,
+  .trl-step,
+  .tl-node,
+  .trl-rule,
+  .trl-cta,
+  .cta-actions {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    visibility: visible !important;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  /* Timeline and TRL rail fills are animated by JS; show them complete. */
+  #tlProgress { width: 100% !important; }
+  #trlRailFill { height: 100% !important; width: 100% !important; }
+
+  /* Nav is sticky/inverted on screen; keep it in normal flow for print. */
+  .nav { position: static !important; }
+
+  /* Hero relies on a full-viewport video slider; static image only here. */
+  .hero { height: auto !important; min-height: 0 !important; }
+  .scroll-cue { display: none !important; }
+
+  @media print {
+    /* Chrome/Safari: keep brand colors and backgrounds when printing. */
+    body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+    /* Navigation and decorative cues are noise on paper. */
+    .nav, .scroll-cue { display: none !important; }
+
+    /* Links shouldn't carry underlines/blue ink in print. */
+    a { text-decoration: none !important; color: inherit !important; }
+
+    /* Avoid splitting cards/rows across page boundaries. */
+    .gap-card,
+    .why-card,
+    .mvv-card,
+    .lab-item,
+    .funder-row,
+    .product-row,
+    .trl-step,
+    .trl-phase-item,
+    .tl-node,
+    .step-cta {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    /* Start each major section on a fresh, predictable baseline. */
+    .section-header { break-after: avoid; page-break-after: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ====== Reusable petal SVG (defs) ====== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="petals" viewBox="0 0 200 240">
+      <!-- 5 pétalas progressivas, em arco -->
+      <g class="petals-svg">
+        <!-- 1: verde claro (pequena) -->
+        <path d="M48 80 C 36 70, 30 56, 36 42 C 42 30, 56 28, 64 38 C 70 50, 64 66, 52 76 Z"
+              fill="#26A69A"/>
+        <!-- 2: azul médio -->
+        <path d="M76 56 C 60 44, 52 24, 64 10 C 76 -2, 96 4, 100 22 C 104 38, 92 56, 80 64 Z"
+              fill="#1976D2"/>
+        <!-- 3: verde teal central -->
+        <path d="M110 50 C 96 30, 96 8, 116 4 C 134 0, 144 18, 138 42 C 134 60, 120 72, 112 70 Z"
+              fill="#00897B"/>
+        <!-- 4: azul escuro -->
+        <path d="M140 76 C 134 54, 144 32, 162 32 C 180 32, 188 54, 178 76 C 168 96, 150 100, 144 96 Z"
+              fill="#1565C0"/>
+        <!-- 5: verde escuro (maior) -->
+        <path d="M158 116 C 158 92, 174 70, 192 78 C 208 86, 206 116, 192 134 C 178 150, 160 144, 156 134 Z"
+              fill="#00695C"/>
+      </g>
+    </symbol>
+
+    <!-- Ícones de laboratórios (linha fina, 2px, paleta CRIE) -->
+    <symbol id="ic-flask" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M24 6h16M28 6v18L14 50c-2 4 1 8 5 8h26c4 0 7-4 5-8L36 24V6"/>
+      <path d="M20 38h24"/>
+      <circle cx="26" cy="44" r="2"/>
+      <circle cx="36" cy="48" r="2"/>
+    </symbol>
+    <symbol id="ic-chip" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2">
+      <rect x="16" y="16" width="32" height="32" rx="2"/>
+      <rect x="22" y="22" width="20" height="20" rx="1"/>
+      <path d="M24 8v8M32 8v8M40 8v8M24 48v8M32 48v8M40 48v8M8 24h8M8 32h8M8 40h8M48 24h8M48 32h8M48 40h8"/>
+    </symbol>
+    <symbol id="ic-circuit" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2">
+      <circle cx="14" cy="14" r="3"/><circle cx="50" cy="14" r="3"/>
+      <circle cx="14" cy="50" r="3"/><circle cx="50" cy="50" r="3"/>
+      <circle cx="32" cy="32" r="5"/>
+      <path d="M14 17v12h13M50 17v12H37M14 47V35h13M50 47V35H37"/>
+    </symbol>
+    <symbol id="ic-reactor" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M16 14h32v8H16zM20 22v32a4 4 0 004 4h16a4 4 0 004-4V22"/>
+      <path d="M22 30h20M22 40h20M28 50h8"/>
+    </symbol>
+    <symbol id="ic-fuel" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M14 12h26v44H14zM14 22h26"/>
+      <path d="M40 28h6l4 4v18a4 4 0 01-8 0V36"/>
+      <path d="M22 32c0 4 4 6 4 10 0 3-2 4-4 4s-4-1-4-4c0-4 4-6 4-10z"/>
+    </symbol>
+    <symbol id="ic-gear" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2">
+      <circle cx="32" cy="32" r="8"/>
+      <path d="M32 6v8M32 50v8M6 32h8M50 32h8M14 14l6 6M44 44l6 6M50 14l-6 6M20 44l-6 6"/>
+    </symbol>
+    <symbol id="ic-atom" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2">
+      <circle cx="32" cy="32" r="4"/>
+      <ellipse cx="32" cy="32" rx="24" ry="10"/>
+      <ellipse cx="32" cy="32" rx="24" ry="10" transform="rotate(60 32 32)"/>
+      <ellipse cx="32" cy="32" rx="24" ry="10" transform="rotate(-60 32 32)"/>
+    </symbol>
+    <symbol id="ic-drops" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M22 8c-6 8-10 14-10 20a10 10 0 0020 0c0-6-4-12-10-20z"/>
+      <path d="M44 28c-4 5-7 9-7 13a7 7 0 0014 0c0-4-3-8-7-13z"/>
+    </symbol>
+
+    <!-- Ícone case -->
+    <symbol id="ic-graphene" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.5">
+      <path d="M50 20l25 14v28L50 76 25 62V34z"/>
+      <path d="M50 20v18M75 34L50 38M50 38L25 34M50 38v22M50 60l25 2M50 60l-25 2"/>
+      <circle cx="50" cy="20" r="2" fill="currentColor"/>
+      <circle cx="75" cy="34" r="2" fill="currentColor"/>
+      <circle cx="75" cy="62" r="2" fill="currentColor"/>
+      <circle cx="50" cy="76" r="2" fill="currentColor"/>
+      <circle cx="25" cy="62" r="2" fill="currentColor"/>
+      <circle cx="25" cy="34" r="2" fill="currentColor"/>
+      <circle cx="50" cy="38" r="2" fill="currentColor"/>
+      <circle cx="50" cy="60" r="2" fill="currentColor"/>
+    </symbol>
+    <symbol id="ic-frank" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.5">
+      <path d="M30 20h40v60H30z"/>
+      <path d="M30 35h40M30 65h40"/>
+      <path d="M40 25h20M50 45v10M45 50h10"/>
+      <text x="50" y="78" text-anchor="middle" font-family="Montserrat" font-weight="700" font-size="9" fill="currentColor" stroke="none">5010</text>
+    </symbol>
+    <symbol id="ic-fuel" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.5">
+      <path d="M28 18h28v62H28z"/>
+      <path d="M28 30h28"/>
+      <path d="M34 40h16M34 50h16M34 60h10"/>
+      <path d="M56 38l10-4v32a6 6 0 0 0 6 6 6 6 0 0 0 6-6V44l-8-8"/>
+      <path d="M28 80h28"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- ============== Navigation (hidden on print) ============== -->
+<nav class="nav invert" id="nav">
+  <div class="nav-inner">
+    <a href="#top" class="nav-logo" aria-label="CRIE">
+      <img src="assets/logo-oficial.png" alt="CRIE" class="logo-img logo-light" />
+      <img src="assets/logo-oficial-white.png" alt="CRIE" class="logo-img logo-dark" />
+    </a>
+    <ul class="nav-links">
+      <li><a href="#sobre">Sobre</a></li>
+      <li><a href="#laboratorios">Laboratórios</a></li>
+      <li><a href="#fomento">Fomento</a></li>
+      <li><a href="#portfolio">Portfólio</a></li>
+      <li><a href="#aceleracao">Aceleração Digital</a></li>
+    </ul>
+    <a href="#contato" class="nav-cta">Vamos inovar juntos</a>
+  </div>
+</nav>
+
+<!-- ============== HERO ============== -->
+<header class="hero" id="top">
+  <div class="hero-media">
+    <!-- Static hero image only — video slides removed for print. -->
+    <div class="hero-slide is-active" data-kind="image">
+      <img src="assets/bg-hero-recepcao.png" alt="" class="hero-bg-img" />
+    </div>
+  </div>
+
+  <div class="container hero-content">
+    <span class="hero-eyebrow">Centro RodOil de Inovação em Energia&nbsp;·&nbsp;ICT</span>
+    <h1 class="hero-title">
+      Inovação <em>que move,</em><br/>
+      sustentabilidade <em>que fica.</em>
+    </h1>
+    <p class="hero-sub" style="text-align: left">
+      Nascemos como ICT, com portfólio já em andamento e o respaldo de um grupo consolidado. Tiramos a inovação do papel e colocamos no mercado, com método, capital e estrutura para fazer acontecer.
+    </p>
+    <div class="hero-actions">
+      <a href="#contato" class="btn btn-primary">
+        Conheça o CRIE
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+      </a>
+      <a href="#sobre" class="btn btn-ghost">Nossa história</a>
+    </div>
+  </div>
+
+  <div class="hero-meta">
+    <strong>2026</strong>
+    Caxias do Sul · RS
+  </div>
+</header>
+
+<!-- ============== Manifesto / Vale da Morte ============== -->
+<section class="manifesto" id="manifesto">
+  <div class="container">
+    <div class="section-header reveal">
+      <h2><em>O vale da morte</em><br/>da inovação.</h2>
+      <p>É aqui que muita boa ideia acaba ficando pelo caminho. Sem estrutura, sem capital, sem método: pesquisadores dominam a ciência, empresas dominam a escala, mas a ponte entre o laboratório e o produto ninguém constrói sozinho.</p>
+    </div>
+
+    <div class="manifesto-grid">
+      <div class="manifesto-lead reveal">
+        <p class="quote">
+          O CRIE existe pra encurtar o caminho entre a <span class="accent">ideia</span> e o <span class="accent">mercado</span>.
+          Aqui a pesquisa não termina no relatório, termina no produto entregue.
+        </p>
+        <span class="eyebrow">Pesquisa &nbsp;→&nbsp; Mercado</span>
+      </div>
+
+      <div class="gap-cards reveal-stagger">
+        <article class="gap-card reveal" style="--d:0s">
+          <span class="num">01</span>
+          <div>
+            <h4>Falta de capital</h4>
+            <p>O dinheiro da pesquisa e o capital de risco quase nunca andam juntos. Aquele intervalo entre a bolsa que termina e o investimento que ainda não chegou é onde projetos perfeitamente viáveis ficam pelo caminho.</p>
+          </div>
+        </article>
+        <article class="gap-card reveal" style="--d:0.1s">
+          <span class="num">02</span>
+          <div>
+            <h4>Falta de método</h4>
+            <p>Pesquisadores dominam a ciência. Empresas dominam a escala. Quase ninguém faz os dois bem ao mesmo tempo, e construir essa ponte exige um time que cubra toda a amplitude, do P&amp;D na bancada até o produto final no mercado.</p>
+          </div>
+        </article>
+        <article class="gap-card reveal" style="--d:0.2s">
+          <span class="num">03</span>
+          <div>
+            <h4>Falta de estrutura</h4>
+            <p>Sem uma estrutura formal pra tocar contratos, cuidar da PI, prestar contas às agências e negociar com o mercado, a inovação não sai do laboratório.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============== Sobre / Quem somos ============== -->
+<section class="about" id="sobre">
+  <div class="container">
+    <div class="about-intro reveal">
+      <h2>Uma ICT nova.<br/>Um histórico de <em>duas décadas.</em></h2>
+      <p class="lead">
+        O CRIE não começa do zero. Ele chega com portfólio, cultura técnica e governança vindas de duas histórias já consolidadas: a operação nacional da <strong>RodOil</strong> e os 16 anos de P&amp;D aplicado da <strong>ZEXTEC</strong>, que hoje seguem dentro da <strong>ZTEC</strong>.
+      </p>
+    </div>
+
+    <!-- Timeline -->
+    <div class="timeline reveal">
+      <div class="timeline-track">
+        <div class="timeline-progress" id="tlProgress"></div>
+      </div>
+      <div class="timeline-nodes" id="tlNodes">
+        <div class="tl-node" data-year="2006">
+          <div class="year">2006</div>
+          <div class="name">RodOil</div>
+          <p>Governança sólida e escala nacional. Uma das maiores operações de distribuição de combustíveis do Brasil, construída ao longo de duas décadas.</p>
+        </div>
+        <div class="tl-node" data-year="2010">
+          <div class="year">2010</div>
+          <div class="name">ZEXTEC</div>
+          <p>16 anos de projetos de inovação e produtos disruptivos para o mercado e a indústria. Know-how acumulado e cultura de P&amp;D aplicado.</p>
+        </div>
+        <div class="tl-node" data-year="2025">
+          <div class="year">2025</div>
+          <div class="name">ZTEC</div>
+          <p>A ZTEC é criada e assume todo o portfólio tecnológico da ZEXTEC. A inovação acumulada ganha estrutura societária própria.</p>
+        </div>
+        <div class="tl-node" data-year="2026">
+          <div class="year">2026</div>
+          <div class="name">CRIE</div>
+          <p>ZTEC e RodOil criam juntas o CRIE: uma ICT que nasce pronta para operar, com portfólio real, governança corporativa sólida e DNA de inovação comprovado.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Missão / Visão / Valores -->
+    <div class="mvv reveal">
+      <div class="mvv-card">
+        <div class="label">Missão</div>
+        <h4>Transformar pesquisa aplicada em soluções reais para o mercado e a indústria.</h4>
+        <p>Tirar a tecnologia da bancada e colocá-la em produção. Cada projeto começa com um problema real e termina com uma solução operando.</p>
+      </div>
+      <div class="mvv-card">
+        <div class="label">Visão</div>
+        <h4>Ser referência nacional em P&amp;D aplicado, do laboratório à entrega no mercado.</h4>
+        <p>Gerando propriedade intelectual e captando recursos com consistência, para clientes, para parceiros e para o ecossistema.</p>
+      </div>
+      <div class="mvv-card">
+        <div class="label">Valores</div>
+        <div class="values-mini">
+          <div class="v">Inovação<small>Do laboratório ao mercado, com método.</small></div>
+          <div class="v">Sustentabilidade<small>Impacto positivo como critério de projeto.</small></div>
+          <div class="v">Excelência<small>Rigor técnico e científico em tudo que fazemos.</small></div>
+          <div class="v">Colaboração<small>Ecossistema integrado.</small></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== Laboratórios — slider ============== -->
+<section class="labs" id="laboratorios">
+  <div class="container">
+    <div class="section-header reveal">
+      <h2>Nossos laboratórios.<br/><em>Um fluxo contínuo</em> da ideia ao produto.</h2>
+      <p>Ter laboratório próprio muda a velocidade de tudo. No CRIE, cada etapa acontece dentro de casa, do primeiro teste de bancada até a validação pro mercado. Sem fila, sem perder confidencialidade, sem precisar terceirizar a cada iteração.</p>
+    </div>
+
+    <ol class="labs-list reveal-stagger">
+      <li class="lab-item reveal">
+        <span class="lab-list-num">01</span>
+        <div class="lab-list-body">
+          <h3>Química Fina</h3>
+          <p>Síntese e purificação de moléculas com rigor analítico para aplicações de alto valor agregado em energia, materiais e indústria.</p>
+        </div>
+      </li>
+      <li class="lab-item reveal">
+        <span class="lab-list-num">02</span>
+        <div class="lab-list-body">
+          <h3>TI &amp; Inteligência Artificial</h3>
+          <p>Modelagem, simulação e IA aplicada à engenharia de processos e a sistemas que apoiam ecossistemas de energia, transportes e logística.</p>
+        </div>
+      </li>
+      <li class="lab-item reveal">
+        <span class="lab-list-num">03</span>
+        <div class="lab-list-body">
+          <h3>Eletrônica e Automação</h3>
+          <p>Desenvolvimento de hardware, instrumentação e sistemas embarcados para validação experimental e prototipagem industrial.</p>
+        </div>
+      </li>
+      <li class="lab-item reveal">
+        <span class="lab-list-num">04</span>
+        <div class="lab-list-body">
+          <h3>Super Reatores</h3>
+          <p>Reatores de bancada e piloto para processos de dispersão e esfoliação de nanomateriais, com validação em condições reais e escalonamento de processo.</p>
+        </div>
+      </li>
+      <li class="lab-item reveal">
+        <span class="lab-list-num">05</span>
+        <div class="lab-list-body">
+          <h3>Combustíveis e Aditivos</h3>
+          <p>Formulação, caracterização e teste de performance de combustíveis e aditivos. O coração do nosso DNA de mercado.</p>
+        </div>
+      </li>
+      <li class="lab-item reveal">
+        <span class="lab-list-num">06</span>
+        <div class="lab-list-body">
+          <h3>Manufatura Avançada</h3>
+          <p>Prototipagem aditiva, usinagem de precisão e integração mecatrônica para acelerar ciclos de iteração e validação.</p>
+        </div>
+      </li>
+      <li class="lab-item reveal">
+        <span class="lab-list-num">07</span>
+        <div class="lab-list-body">
+          <h3>Nanomateriais</h3>
+          <p>Pesquisa e funcionalização de nanomateriais: grafeno, óxidos, terras raras e nanocompósitos para aplicações industriais avançadas.</p>
+        </div>
+      </li>
+      <li class="lab-item reveal">
+        <span class="lab-list-num">08</span>
+        <div class="lab-list-body">
+          <h3>Dispersões Líquidas</h3>
+          <p>Emulsões, suspensões e formulações coloidais com controle de estabilidade para aplicações industriais e energéticas.</p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============== Fomento + Credenciamento ICT ============== -->
+<section class="fomento" id="fomento">
+  <div class="container">
+    <div class="section-header reveal">
+      <h2>Acesso direto ao <em>fomento</em><br/>público e privado mais relevante do país.</h2>
+      <p>Como ICT privada sem fins lucrativos com o respaldo de um grupo consolidado, combinamos o melhor dos dois mundos: o acesso a linhas de financiamento e benefícios fiscais reservados a instituições de ciência e tecnologia, e a credibilidade institucional que abre portas para parcerias e investimento privado.</p>
+    </div>
+
+    <ul class="funders-list reveal-stagger">
+      <li class="funder-row reveal">
+        <div class="funder-side">
+          <span class="funder-kind">Público · Subvenção</span>
+          <h3 class="funder-name">FINEP</h3>
+          <p class="funder-tagline">Financiadora de Estudos e Projetos</p>
+        </div>
+        <div class="funder-main">
+          <p>Recursos não-reembolsáveis para projetos de P&amp;D industrial. CRIE elegível como executor principal junto a empresas parceiras.</p>
+        </div>
+        <div class="funder-metric">
+          <strong>80%</strong>
+          <span>fundo perdido</span>
+        </div>
+      </li>
+      <li class="funder-row reveal">
+        <div class="funder-side">
+          <span class="funder-kind">Público · Crédito</span>
+          <h3 class="funder-name">BNDES</h3>
+          <p class="funder-tagline">Inovação &amp; Fundo Clima</p>
+        </div>
+        <div class="funder-main">
+          <p>Linhas Finem Inovação e Fundo Clima para projetos industriais com componente de P&amp;D, complementares aos recursos FINEP.</p>
+        </div>
+        <div class="funder-metric">
+          <strong>+</strong>
+          <span>aquisição de ativos</span>
+        </div>
+      </li>
+      <li class="funder-row reveal">
+        <div class="funder-side">
+          <span class="funder-kind">Privado · Investimento</span>
+          <h3 class="funder-name">Fundos Privados</h3>
+          <p class="funder-tagline">CVC &amp; Investimento Estratégico</p>
+        </div>
+        <div class="funder-main">
+          <p>Corporate venture, fundos de inovação e parcerias com empresas que buscam P&amp;D estruturado fora de casa, com governança de ICT.</p>
+        </div>
+        <div class="funder-metric">
+          <strong>CVC</strong>
+          <span>capital estratégico</span>
+        </div>
+      </li>
+      <li class="funder-row reveal">
+        <div class="funder-side">
+          <span class="funder-kind">Fiscal · Lei 11.196</span>
+          <h3 class="funder-name">Lei do Bem</h3>
+          <p class="funder-tagline">Benefício fiscal · Art. 19</p>
+        </div>
+        <div class="funder-main">
+          <p>Dedução das despesas de P&amp;D do IRPJ e CSLL. Acesso direto através de contrato de cooperação com o CRIE como ICT.</p>
+        </div>
+        <div class="funder-metric">
+          <strong>60–80%</strong>
+          <span>dedução fiscal</span>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============== Por que funciona ============== -->
+<section class="why">
+  <div class="container">
+    <div class="section-header reveal">
+      <h2>Por que o CRIE <em>funciona</em><br/>onde outros falham.</h2>
+      <p>Não é sorte nem talento isolado. É o único ponto do ecossistema que junta os quatro pilares ao mesmo tempo: DNA de P&amp;D, desenvolvimento de produto, governança corporativa e acesso a funding.</p>
+    </div>
+
+    <div class="why-grid reveal">
+      <article class="why-card">
+        <div class="num">01</div>
+        <div class="label">DNA de P&amp;D</div>
+        <h3>16 anos de projetos reais.</h3>
+        <p>Cultura técnica construída dentro da ZEXTEC e da ZTEC. Projetos industriais entregues de verdade, não estudo teórico no papel.</p>
+      </article>
+      <article class="why-card">
+        <div class="num">02</div>
+        <div class="label">Desenvolvimento de produto</div>
+        <h3>Da bancada ao mercado.</h3>
+        <p>A gente sabe fazer a virada do laboratório para o mercado. Prototipagem, validação e escala, com método.</p>
+      </article>
+      <article class="why-card">
+        <div class="num">03</div>
+        <div class="label">Governança corporativa</div>
+        <h3>Respaldo institucional.</h3>
+        <p>Compliance, contrapartida financeira e credibilidade institucional para contratos de grande porte.</p>
+      </article>
+      <article class="why-card">
+        <div class="num">04</div>
+        <div class="label">Acesso a funding</div>
+        <h3>ICT credenciada de origem.</h3>
+        <p>Habilitação direta junto a FINEP, BNDES, fundos privados e Lei do Bem. Combinamos as fontes públicas, privadas e fiscais que poucos centros conseguem articular.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============== Portfólio ============== -->
+<section class="portfolio" id="portfolio">
+  <div class="container">
+    <div class="section-header reveal">
+      <h2>Nosso passado é <em>nosso melhor argumento.</em></h2>
+      <p>Conquistas e projetos relevantes que as equipes que hoje formam o CRIE já tocaram. Ciência aplicada com tração de mercado, no histórico de quem agora opera o centro.</p>
+    </div>
+
+    <ul class="products-list reveal-stagger">
+      <li class="product-row reveal">
+        <div class="product-side">
+          <span class="product-kind">Combustíveis</span>
+          <h3 class="product-name">DuraMais+</h3>
+          <p class="product-tagline">Gasolina premium RodOil</p>
+        </div>
+        <div class="product-main">
+          <p>Gasolina aditivada de alta performance com base em nanotecnologia. A formulação reduz emissões e o consumo do veículo, gerando ganho econômico real para o consumidor e impacto ambiental positivo para o planeta.</p>
+          <div class="product-tags">
+            <span class="product-tag">Nanotecnologia</span>
+            <span class="product-tag">Sustentabilidade</span>
+            <span class="product-tag">Eficiência Energética</span>
+          </div>
+        </div>
+        <div class="product-photo">
+          <img src="assets/produto-duramais.png" alt="DuraMais+ — Powered by GreenPlus" />
+        </div>
+      </li>
+
+      <li class="product-row reveal">
+        <div class="product-side">
+          <span class="product-kind">Nanomateriais</span>
+          <h3 class="product-name">Projeto Grafeno</h3>
+          <p class="product-tagline">Síntese e funcionalização aplicada</p>
+        </div>
+        <div class="product-main">
+          <p>Pesquisa aplicada em síntese, funcionalização e rotas de produção de grafeno para aplicações em combustíveis e lubrificantes, da caracterização básica até a validação em formulações reais.</p>
+          <div class="product-tags">
+            <span class="product-tag">Nanotecnologia</span>
+            <span class="product-tag">P&amp;D Aplicado</span>
+          </div>
+        </div>
+        <div class="product-photo">
+          <img src="assets/produto-grafeno.jpg" alt="Grafeno em pó — pesquisa CRIE" loading="lazy">
+        </div>
+      </li>
+
+      <li class="product-row reveal">
+        <div class="product-side">
+          <span class="product-kind">Saúde · Engenharia Médica</span>
+          <h3 class="product-name">FRANK 5010</h3>
+          <p class="product-tagline">Ventilador pulmonar de emergência</p>
+        </div>
+        <div class="product-main">
+          <p>Ventilador pulmonar eletropneumático desenvolvido no auge da pandemia de COVID-19, em força-tarefa com a UCS, o Hospital Geral de Caxias do Sul e empresários voluntários. Projeto pensado para componentes acessíveis e produção simplificada, aprovado pela ANVISA em outubro de 2020 após validação em UTI com paciente real.</p>
+          <div class="product-tags">
+            <span class="product-tag">Engenharia Médica</span>
+            <span class="product-tag">Resposta Rápida</span>
+            <span class="product-tag">Aprovação ANVISA</span>
+          </div>
+        </div>
+        <div class="product-photo">
+          <img src="assets/produto-frank.jpg" alt="FRANK 5010 — ventilador pulmonar de emergência" />
+        </div>
+      </li>
+
+      <li class="product-row reveal">
+        <div class="product-side">
+          <span class="product-kind">Saúde · Reabilitação</span>
+          <h3 class="product-name">AutoFisio 500</h3>
+          <p class="product-tagline">Equipamento de cinesioterapia para membros inferiores</p>
+        </div>
+        <div class="product-main">
+          <p>Equipamento de cinesioterapia que automatiza a movimentação de membros inferiores em pacientes acamados ou com sequelas neurológicas graves. Simula os movimentos naturais da caminhada, prevenindo rigidez articular, atrofia muscular e complicações circulatórias.</p>
+          <div class="product-tags">
+            <span class="product-tag">Engenharia Médica</span>
+            <span class="product-tag">Reabilitação</span>
+            <span class="product-tag">Automação</span>
+          </div>
+        </div>
+        <div class="product-photo">
+          <img src="assets/produto-autofisio.jpg" alt="AutoFisio 500 em uso clínico para cinesioterapia de membros inferiores" loading="lazy" />
+        </div>
+      </li>
+
+      <li class="product-row reveal">
+        <div class="product-side">
+          <span class="product-kind">Energia · Combustíveis</span>
+          <h3 class="product-name">BIOGUARD Diesel</h3>
+          <p class="product-tagline">Aditivo multifuncional para diesel e biodiesel</p>
+        </div>
+        <div class="product-main">
+          <p>Aditivo com ação simultânea antioxidante, antimicrobiana, lubrificante, dispersante e compatibilizante. Reduz desgaste em injetores em até 15%, inibe biodeterioração na interface combustível/água e estabiliza blends com etanol anidro e biodiesel, protegendo combustível e sistema de injeção em uma única dosagem.</p>
+          <div class="product-tags">
+            <span class="product-tag">Energia · Combustíveis</span>
+            <span class="product-tag">Multifuncional</span>
+            <span class="product-tag">Pronto para mercado</span>
+          </div>
+        </div>
+        <div class="product-photo product-photo--bottle" style="--c1:#f4f1ec; --c2:#e6e0d6">
+          <img src="assets/bioguard-diesel.png" alt="BIOGUARD Diesel — frasco do aditivo multifuncional" />
+        </div>
+      </li>
+
+      <li class="product-row reveal">
+        <div class="product-side">
+          <span class="product-kind">Infraestrutura Digital</span>
+          <h3 class="product-name">EcoDatacenter</h3>
+          <p class="product-tagline">O conceito de Data Center mais sustentável do mundo</p>
+        </div>
+        <div class="product-main">
+          <p>Tecnologia construtiva em fase de testes para datacenters: reduz a pegada de carbono, aumenta a eficiência energética operacional e baixa o custo de construção desses hubs. P&amp;D que ataca os três principais gargalos da expansão da infraestrutura digital ao mesmo tempo.</p>
+          <div class="product-tags">
+            <span class="product-tag">Sustentabilidade</span>
+            <span class="product-tag">Eficiência Energética</span>
+            <span class="product-tag">Em Validação</span>
+          </div>
+        </div>
+        <div class="product-photo">
+          <img src="assets/produto-ecodatacenter.jpg" alt="EcoDatacenter — conceito de data center mais sustentável do mundo" />
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============== Aceleração Digital — Método CRIE ============== -->
+<section class="aceleracao" id="aceleracao">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="eyebrow">Aceleração Digital · Método CRIE</span>
+      <h2>Da <em>ideia</em> ao <em>mercado.</em><br/>Em nove estágios.</h2>
+      <p>Trabalhamos com a régua TRL (Technology Readiness Level), padrão internacional de maturidade tecnológica. Cada estágio tem entregas claras, parecer técnico e governança documental. É isso que transforma pesquisa em produto: método que se repete.</p>
+    </div>
+
+    <!-- Jornada: 3 macro-fases em linha editorial -->
+    <div class="trl-journey reveal">
+      <ol class="trl-journey-list">
+        <li class="trl-phase-item" data-phase="pre">
+          <div class="phase-meta">
+            <span class="phase-num">01</span>
+            <span class="phase-range">TRL 1–3</span>
+          </div>
+          <div class="phase-body">
+            <h3>Pré-Aceleração</h3>
+            <p>Curadoria, prova de conceito e estudo de viabilidade técnica e econômica. Aqui a ideia ganha corpo, dados e tese.</p>
+          </div>
+        </li>
+        <li class="trl-phase-item" data-phase="ace">
+          <div class="phase-meta">
+            <span class="phase-num">02</span>
+            <span class="phase-range">TRL 4–7</span>
+          </div>
+          <div class="phase-body">
+            <h3>Aceleração</h3>
+            <p>Validação laboratorial, prototipagem, ambiente relevante e operacional, auditoria do produto. A tecnologia sai do papel.</p>
+          </div>
+        </li>
+        <li class="trl-phase-item" data-phase="ops">
+          <div class="phase-meta">
+            <span class="phase-num">03</span>
+            <span class="phase-range">TRL 8–9</span>
+          </div>
+          <div class="phase-body">
+            <h3>Operação e Venda</h3>
+            <p>Go to market, distribuição, validação do modelo de negócio. Produto consolidado em melhoria contínua.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+
+    <!-- Régua TRL 1→9 -->
+    <div class="trl-rail-wrap reveal">
+      <div class="trl-rail">
+        <div class="trl-rail-line"><div class="trl-rail-fill" id="trlRailFill"></div></div>
+
+        <div class="trl-step" data-trl="1" data-phase="pre">
+          <div class="trl-dot"></div>
+          <div class="trl-card">
+            <span class="trl-tag">TRL 1</span>
+            <h4>Princípio observado</h4>
+            <p>Curriculum dos inventores e descrição da solução. Curadoria avalia potencial, grau de inovação, viabilidade e equipe.</p>
+          </div>
+        </div>
+
+        <div class="trl-step" data-trl="2" data-phase="pre">
+          <div class="trl-dot"></div>
+          <div class="trl-card">
+            <span class="trl-tag">TRL 2</span>
+            <h4>Formulação da tecnologia</h4>
+            <p>Ensaios de laboratório e entrevista com o conselho técnico-científico. Parecer preliminar do CRIE.</p>
+          </div>
+        </div>
+
+        <div class="trl-step" data-trl="3" data-phase="pre">
+          <div class="trl-dot"></div>
+          <div class="trl-card">
+            <span class="trl-tag">TRL 3</span>
+            <h4>Prova de conceito</h4>
+            <p>POC física, modelagem CAPEX/OPEX, propriedade intelectual, regulatório, captação. Fecha com EVTE.</p>
+          </div>
+        </div>
+
+        <div class="trl-step" data-trl="4" data-phase="ace">
+          <div class="trl-dot"></div>
+          <div class="trl-card">
+            <span class="trl-tag">TRL 4</span>
+            <h4>Validação laboratorial</h4>
+            <p>Due diligence técnica completa, NDA, validação normativa e de PI, análise de riscos tecnológicos.</p>
+          </div>
+        </div>
+
+        <div class="trl-step" data-trl="5" data-phase="ace">
+          <div class="trl-dot"></div>
+          <div class="trl-card">
+            <span class="trl-tag">TRL 5</span>
+            <h4>Prototipagem</h4>
+            <p>Arquitetura do protótipo, KPIs e ensaios em ambiente relevante. Itera até bater as métricas.</p>
+          </div>
+        </div>
+
+        <div class="trl-step" data-trl="6" data-phase="ace">
+          <div class="trl-dot"></div>
+          <div class="trl-card">
+            <span class="trl-tag">TRL 6</span>
+            <h4>Adequação ao cliente</h4>
+            <p>Ensaios em ambiente operacional, lote piloto, definição de rota de escalonamento e infraestrutura.</p>
+          </div>
+        </div>
+
+        <div class="trl-step" data-trl="7" data-phase="ace">
+          <div class="trl-dot"></div>
+          <div class="trl-card">
+            <span class="trl-tag">TRL 7</span>
+            <h4>Auditoria do produto</h4>
+            <p>Aprovação em ambiente real, capacidade produtiva, parceiros comerciais, validação regulatória.</p>
+          </div>
+        </div>
+
+        <div class="trl-step" data-trl="8" data-phase="ops">
+          <div class="trl-dot"></div>
+          <div class="trl-card">
+            <span class="trl-tag">TRL 8</span>
+            <h4>Entrada no mercado</h4>
+            <p>Go to market, canais de venda, distribuição, pré-venda. O produto está pronto para o cliente final.</p>
+          </div>
+        </div>
+
+        <div class="trl-step" data-trl="9" data-phase="ops">
+          <div class="trl-dot"></div>
+          <div class="trl-card">
+            <span class="trl-tag">TRL 9</span>
+            <h4>Produto consolidado</h4>
+            <p>Validação do modelo de negócio, otimização da operação e ciclo de melhoria contínua.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Regra de avanço -->
+    <div class="trl-rule reveal">
+      <span class="trl-rule-mark">Regra do método</span>
+      <p>Um projeto só assume um novo TRL quando todas as premissas do anterior estão sanadas. Documentação formal a cada estágio garante que o avanço é mérito, não opinião.</p>
+    </div>
+
+    <!-- CTA — 3 passos para submeter -->
+    <div class="trl-cta reveal">
+      <div class="trl-cta-head">
+        <h3>Tem um projeto para acelerar?</h3>
+        <p>Três passos para submeter sua tecnologia à curadoria do CRIE.</p>
+      </div>
+
+      <div class="trl-steps-cta">
+        <div class="step-cta">
+          <span class="step-num">01</span>
+          <h4>Baixe o tutorial</h4>
+          <p>Manual do Proponente com critérios, etapas e o que é avaliado em cada fase.</p>
+          <a href="assets/Manual_Proponente_CRIE.pdf" download class="btn btn-secondary">
+            Baixar manual (PDF)
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M7 1v9m-4-4l4 4 4-4M1 13h12" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+
+        <div class="step-cta">
+          <span class="step-num">02</span>
+          <h4>Preencha os documentos</h4>
+          <p>Currículo dos inventores, descrição da solução e formulário de submissão indicados no manual.</p>
+          <a href="assets/Modelos_Submissao_CRIE.rar" download class="btn btn-secondary">
+            Baixar modelos (RAR)
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M7 1v9m-4-4l4 4 4-4M1 13h12" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+
+        <div class="step-cta">
+          <span class="step-num">03</span>
+          <h4>Submeta para análise</h4>
+          <p>Envie a documentação completa para a curadoria do CRIE. Resposta em até 30 dias úteis.</p>
+          <a href="mailto:geral@crieict.com.br?subject=Submiss%C3%A3o%20de%20projeto%20%E2%80%94%20Acelera%C3%A7%C3%A3o%20Digital%20CRIE" class="btn btn-primary">
+            Quero submeter
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M1 7h12m-5-5l5 5-5 5" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== CTA Final ============== -->
+<section class="cta" id="contato">
+
+  <div class="container">
+    <h2 class="reveal">Vamos <em>inovar</em> juntos?</h2>
+    <p class="reveal">Tem um projeto de P&amp;D, uma demanda de mercado ou um desafio técnico? O CRIE existe pra resolver isso com você.</p>
+    <div class="cta-actions reveal">
+      <a href="mailto:geral@crieict.com.br" class="btn btn-primary">
+        Conversar com o CRIE
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============== Footer ============== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="logo">
+          <img src="assets/logo-oficial-white.png" alt="CRIE" class="footer-logo-img" />
+        </div>
+        <p>Inovação que move,<br/>sustentabilidade que fica.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Instituto</h5>
+        <ul>
+          <li><a href="#sobre">Sobre o CRIE</a></li>
+          <li><a href="#aceleracao">Aceleração Digital</a></li>
+          <li><a href="#portfolio">Portfólio</a></li>
+          <li><a href="#laboratorios">Laboratórios</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Fomento</h5>
+        <ul>
+          <li><a href="#fomento">FINEP</a></li>
+          <li><a href="#fomento">BNDES</a></li>
+          <li><a href="#fomento">Fundos Privados</a></li>
+          <li><a href="#fomento">Lei do Bem</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Contato</h5>
+        <ul>
+          <li><a href="mailto:geral@crieict.com.br">geral@crieict.com.br</a></li>
+          <li><a href="#">Caxias do Sul · RS</a></li>
+          <li><a href="https://www.crieict.com.br">www.crieict.com.br</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bot">
+      <span>© 2026 CRIE — Centro RodOil de Inovação em Energia</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
